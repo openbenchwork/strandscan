@@ -14,10 +14,8 @@ import shutil
 import subprocess
 import time
 from pathlib import Path
-from typing import Iterator
+from typing import Any, Iterator
 
-import faiss
-import hnswlib
 import numpy as np
 
 PGVECTOR_TAG = "pgvector/pgvector:0.8.7-pg18-trixie"
@@ -31,16 +29,15 @@ HNSWLIB_VERSION = "0.8.0"
 
 
 def versions() -> dict:
-    import chromadb
-    import psycopg
+    from importlib.metadata import version
 
     return {
         "python": __import__("sys").version.split()[0],
-        "faiss_cpu": faiss.__version__,
-        "hnswlib": HNSWLIB_VERSION,
-        "chromadb": chromadb.__version__,
-        "psycopg": psycopg.__version__,
-        "numpy": np.__version__,
+        "faiss_cpu": version("faiss-cpu"),
+        "hnswlib": version("hnswlib"),
+        "chromadb": version("chromadb"),
+        "psycopg": version("psycopg"),
+        "numpy": version("numpy"),
         "pgvector_image": PGVECTOR_TAG,
         "pgvector_image_digest": PGVECTOR_DIGEST,
         "pgvector_extension": "0.8.7",
@@ -57,7 +54,9 @@ def build_faiss(
     *,
     M: int = 16,
     ef_construction: int = 64,
-) -> faiss.IndexHNSWFlat:
+) -> Any:
+    import faiss
+
     vecs = np.ascontiguousarray(vectors, dtype=np.float32)
     idx = faiss.IndexHNSWFlat(int(vecs.shape[1]), int(M), faiss.METRIC_L2)
     idx.hnsw.efConstruction = int(ef_construction)
@@ -66,7 +65,7 @@ def build_faiss(
 
 
 def faiss_self_search(
-    index: faiss.IndexHNSWFlat,
+    index: Any,
     queries: np.ndarray,
     *,
     k: int,
@@ -91,7 +90,9 @@ def build_hnswlib(
     ef_construction: int = 100,
     random_seed: int = 1,
     num_threads: int = 1,
-) -> hnswlib.Index:
+) -> Any:
+    import hnswlib
+
     vecs = np.ascontiguousarray(vectors, dtype=np.float32)
     idx = hnswlib.Index(space="l2", dim=int(vecs.shape[1]))
     idx.init_index(
@@ -109,7 +110,7 @@ def build_hnswlib(
 
 
 def hnswlib_self_search(
-    index: hnswlib.Index,
+    index: Any,
     queries: np.ndarray,
     *,
     k: int,
@@ -146,7 +147,7 @@ def hnswlib_self_search(
         return out
 
 
-def save_hnswlib(index: hnswlib.Index, path: str | Path) -> None:
+def save_hnswlib(index: Any, path: str | Path) -> None:
     index.save_index(str(path))
 
 

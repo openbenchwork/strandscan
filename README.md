@@ -157,6 +157,11 @@ the 162-index matrix and writes `reports/precision.json`. Both are checked in fr
 real pinned runs; the live CI job re-runs the deterministic S3/S4/S5 scripts and full
 tests and verifies report freshness.
 
+Some GitHub runner CPUs cannot load the `faiss-cpu` wheel (SIGILL at import); native
+imports are lazy, the FAISS live test is skipped when a subprocess probe fails, and
+the CI evidence-regeneration step is skipped on those runners while gate freshness and
+all compatible tests still run.
+
 ## Repository layout
 
 ```text

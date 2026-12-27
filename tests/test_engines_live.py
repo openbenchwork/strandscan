@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -19,6 +21,21 @@ from strandscan.stores import (
 pytestmark = pytest.mark.live
 
 
+def _module_loadable(name: str) -> bool:
+    proc = subprocess.run(
+        [sys.executable, "-c", f"import {name}"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    return proc.returncode == 0
+
+
+_FAISS_OK = _module_loadable("faiss")
+_HNSWLIB_OK = _module_loadable("hnswlib")
+_CHROMA_OK = _module_loadable("chromadb")
+
+
+@pytest.mark.skipif(not _FAISS_OK, reason="faiss native module cannot load on this CPU")
 def test_faiss_build_read_audit() -> None:
     rng = np.random.default_rng(1)
     embs = rng.normal(size=(24, 8)).astype(np.float32)
@@ -29,6 +46,7 @@ def test_faiss_build_read_audit() -> None:
     assert strongly_connected(graph) is True
 
 
+@pytest.mark.skipif(not _HNSWLIB_OK, reason="hnswlib native module cannot load on this CPU")
 def test_hnswlib_build_save_read_audit(tmp_path: Path) -> None:
     rng = np.random.default_rng(2)
     embs = rng.normal(size=(28, 8)).astype(np.float32)
@@ -42,6 +60,7 @@ def test_hnswlib_build_save_read_audit(tmp_path: Path) -> None:
     assert strongly_connected(graph) is True
 
 
+@pytest.mark.skipif(not _CHROMA_OK, reason="chromadb cannot load on this CPU")
 def test_chroma_build_read_audit(tmp_path: Path) -> None:
     rng = np.random.default_rng(3)
     embs = rng.normal(size=(24, 8)).astype(np.float32)

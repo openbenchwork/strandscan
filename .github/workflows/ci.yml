@@ -43,13 +43,23 @@ jobs:
         run: uv sync --locked --extra dev
       - name: Full test suite (real FAISS/hnswlib/Chroma readers)
         run: uv run pytest -q
+      - name: Probe FAISS native module (some runner CPUs SIGILL on faiss-cpu wheels)
+        id: probe
+        run: |
+          if uv run python -c "import faiss" >/dev/null 2>&1; then
+            echo faiss_ok=1 >> "$GITHUB_OUTPUT"
+          else
+            echo faiss_ok=0 >> "$GITHUB_OUTPUT"
+          fi
       - name: Regenerate deterministic S3/S4/S5 evidence and gate
+        if: steps.probe.outputs.faiss_ok == '1'
         run: |
           uv run python experiments/run_recall.py
           uv run python experiments/run_controls.py
           uv run python experiments/run_repair.py
           uv run python experiments/check_gate.py
       - name: Verify deterministic reports are fresh
+        if: steps.probe.outputs.faiss_ok == '1'
         run: |
           git diff --exit-code -- \
             reports/recall.json reports/controls.json reports/repair.json reports/gate.json

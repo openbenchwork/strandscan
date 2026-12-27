@@ -3,15 +3,16 @@
 from __future__ import annotations
 
 from pathlib import Path
-
-import faiss
-from faiss import vector_to_array
+from typing import Any
 
 from ..graph import GraphFormatError, HnswGraph
 
 
-def read_faiss_index(index: faiss.Index) -> HnswGraph:
+def read_faiss_index(index: Any) -> HnswGraph:
     """Extract the HNSW topology from an in-memory FAISS index without mutation."""
+    import faiss
+    from faiss import vector_to_array
+
     if not isinstance(index, faiss.IndexHNSW):
         raise GraphFormatError(
             f"expected a FAISS IndexHNSW, got {type(index).__name__}"
@@ -108,5 +109,7 @@ def read_faiss_index(index: faiss.Index) -> HnswGraph:
 
 def read_faiss_file(path: str | Path) -> HnswGraph:
     """Read a serialized FAISS index from disk (read-only)."""
+    import faiss
+
     index = faiss.read_index(str(path))
     return read_faiss_index(index)
