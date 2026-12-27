@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: offline unit + gate freshness + build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.32"
+          enable-cache: true
+      - name: Sync locked environment
+        run: uv sync --locked --extra dev
+      - name: Lint
+        run: uv run ruff check .
+      - name: Offline tests
+        run: uv run pytest -q -m "not live"
+      - name: Gate freshness check
+        run: uv run python experiments/check_gate.py --check
+      - name: Build wheel and sdist
+        run: uv build
+
+  live:
+    name: live engine readers + deterministic evidence + gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.32"
+          enable-cache: true
+      - name: Sync locked environment
+        run: uv sync --locked --extra dev
+      - name: Full test suite (real FAISS/hnswlib/Chroma readers)
+        run: uv run pytest -q
+      - name: Regenerate deterministic S3/S4/S5 evidence and gate
+        run: |
+          uv run python experiments/run_recall.py
+          uv run python experiments/run_controls.py
+          uv run python experiments/run_repair.py
+          uv run python experiments/check_gate.py
+      - name: Verify deterministic reports are fresh
+        run: |
+          git diff --exit-code -- \
+            reports/recall.json reports/controls.json reports/repair.json reports/gate.json
+      - name: Gate check
+        run: uv run python experiments/check_gate.py --check

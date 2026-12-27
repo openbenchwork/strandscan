@@ -1,0 +1,136 @@
+{
+  "all_success_passed": true,
+  "criteria": [
+    {
+      "description": "Reproduce pgvector #1094 and Chroma #7758 on pinned versions, >=5 seeds each",
+      "id": "S1",
+      "observed": {
+        "chroma_issue": "chroma-core/chroma#7758",
+        "chroma_reproduced_seeds": 10,
+        "chromadb_pinned": "1.5.9",
+        "pgvector_issue": "pgvector/pgvector#1094",
+        "pgvector_pinned_extension": "0.8.7",
+        "pgvector_reproduced_seeds": 5
+      },
+      "passed": true,
+      "threshold": {
+        "chroma_reproduced_seeds": ">=5",
+        "pgvector_reproduced_seeds": ">=5"
+      }
+    },
+    {
+      "description": ">=150 indexes across 3 engines; no never-reachable row returned by exhaustive-width self-search",
+      "id": "S2",
+      "observed": {
+        "engine_counts": {
+          "chroma": 14,
+          "faiss": 50,
+          "hnswlib": 48,
+          "pgvector": 50
+        },
+        "engine_families": [
+          "faiss",
+          "hnswlib_chroma",
+          "pgvector"
+        ],
+        "engine_family_count": 3,
+        "never_reachable_returned_pairs": 0,
+        "never_reachable_returned_unique": 0,
+        "total_graph_never_rows": 1247,
+        "total_graph_partial_rows": 1226,
+        "total_indexes": 162,
+        "total_self_search_queries": 19025
+      },
+      "passed": true,
+      "threshold": {
+        "engine_family_count": ">=3",
+        "never_reachable_returned_unique": 0,
+        "total_indexes": ">=150"
+      }
+    },
+    {
+      "description": "Explain >=99% of exhaustive-width self-search misses",
+      "id": "S3",
+      "observed": {
+        "explained_fraction": 1.0,
+        "misses_explained": 2063,
+        "misses_never": 1247,
+        "misses_partial": 816,
+        "misses_unexplained": 0,
+        "total_self_search_misses": 2063
+      },
+      "passed": true,
+      "threshold": {
+        "explained_fraction": ">=0.99"
+      }
+    },
+    {
+      "description": "Repair restores >=95% stranded rows and loses no previously reachable row (duplicate-vector cases reported separately)",
+      "id": "S4",
+      "observed": {
+        "duplicate_vector_cases": 14,
+        "duplicate_vector_reported_separately": true,
+        "duplicate_vector_restoration_fraction": 1.0,
+        "duplicate_vector_restored": 966,
+        "duplicate_vector_stranded_before": 966,
+        "non_duplicate_cases": 20,
+        "non_duplicate_new_stranded_rows": 0,
+        "non_duplicate_previously_reachable_lost": 0,
+        "non_duplicate_restoration_fraction": 1.0,
+        "non_duplicate_restored": 33,
+        "non_duplicate_stranded_before": 33,
+        "original_graphs_unchanged": 34,
+        "overall_cases": 34,
+        "overall_new_stranded_case_fraction": 0.0,
+        "overall_new_stranded_cases": 0
+      },
+      "passed": true,
+      "threshold": {
+        "duplicate_vector_cases": "reported separately",
+        "previously_reachable_lost": 0,
+        "restoration_fraction": ">=0.95"
+      }
+    },
+    {
+      "description": "Zero findings on >=50 fully connected controls",
+      "id": "S5",
+      "observed": {
+        "real_engine_controls": 40,
+        "strongly_connected_controls": 60,
+        "synthetic_complete_controls": 20,
+        "total_controls": 60,
+        "total_findings": 0,
+        "zero_finding_controls": 60
+      },
+      "passed": true,
+      "threshold": {
+        "total_controls": ">=50",
+        "total_findings": 0
+      }
+    }
+  ],
+  "format": "strandscan.gate/v1",
+  "gate_passed": true,
+  "kill_criteria": [
+    {
+      "description": "Either cited failure does not reproduce (>=5 seeds each)",
+      "id": "K1",
+      "observed": {
+        "chroma_reproduced_seeds": 10,
+        "pgvector_reproduced_seeds": 5
+      },
+      "triggered": false
+    },
+    {
+      "description": "Repair strands new rows in >1% of cases",
+      "id": "K2",
+      "observed": {
+        "new_stranded_case_fraction": 0.0,
+        "new_stranded_cases": 0,
+        "total_cases": 34
+      },
+      "triggered": false
+    }
+  ],
+  "kill_triggered": false
+}

@@ -1,0 +1,384 @@
+{
+  "chroma": {
+    "default_settings": {
+      "recipe": "4000 random 32-d vectors, delete 50%, upsert 30% of remaining; fresh client; each live row queried with its own embedding at n_results=1000",
+      "reproduced_seeds": 10,
+      "seeds": [
+        {
+          "get_returns_all_missing": true,
+          "live_count": 2000,
+          "missing_count": 2,
+          "missing_ids": [
+            "1003",
+            "3098"
+          ],
+          "n_results": 1000,
+          "queried_live_rows": 2000,
+          "reproduced": true,
+          "seed": 0
+        },
+        {
+          "get_returns_all_missing": true,
+          "live_count": 2000,
+          "missing_count": 6,
+          "missing_ids": [
+            "873",
+            "1399",
+            "1520",
+            "1553",
+            "1642",
+            "2256"
+          ],
+          "n_results": 1000,
+          "queried_live_rows": 2000,
+          "reproduced": true,
+          "seed": 1
+        },
+        {
+          "get_returns_all_missing": true,
+          "live_count": 2000,
+          "missing_count": 3,
+          "missing_ids": [
+            "938",
+            "1020",
+            "2231"
+          ],
+          "n_results": 1000,
+          "queried_live_rows": 2000,
+          "reproduced": true,
+          "seed": 2
+        },
+        {
+          "get_returns_all_missing": true,
+          "live_count": 2000,
+          "missing_count": 3,
+          "missing_ids": [
+            "1785",
+            "2824",
+            "3683"
+          ],
+          "n_results": 1000,
+          "queried_live_rows": 2000,
+          "reproduced": true,
+          "seed": 3
+        },
+        {
+          "get_returns_all_missing": true,
+          "live_count": 2000,
+          "missing_count": 1,
+          "missing_ids": [
+            "824"
+          ],
+          "n_results": 1000,
+          "queried_live_rows": 2000,
+          "reproduced": true,
+          "seed": 4
+        },
+        {
+          "get_returns_all_missing": true,
+          "live_count": 2000,
+          "missing_count": 3,
+          "missing_ids": [
+            "948",
+            "2503",
+            "3046"
+          ],
+          "n_results": 1000,
+          "queried_live_rows": 2000,
+          "reproduced": true,
+          "seed": 5
+        },
+        {
+          "get_returns_all_missing": true,
+          "live_count": 2000,
+          "missing_count": 4,
+          "missing_ids": [
+            "614",
+            "670",
+            "2174",
+            "3469"
+          ],
+          "n_results": 1000,
+          "queried_live_rows": 2000,
+          "reproduced": true,
+          "seed": 6
+        },
+        {
+          "get_returns_all_missing": true,
+          "live_count": 2000,
+          "missing_count": 6,
+          "missing_ids": [
+            "368",
+            "1328",
+            "1952",
+            "2067",
+            "2737",
+            "3053"
+          ],
+          "n_results": 1000,
+          "queried_live_rows": 2000,
+          "reproduced": true,
+          "seed": 7
+        },
+        {
+          "get_returns_all_missing": true,
+          "live_count": 2000,
+          "missing_count": 2,
+          "missing_ids": [
+            "900",
+            "924"
+          ],
+          "n_results": 1000,
+          "queried_live_rows": 2000,
+          "reproduced": true,
+          "seed": 8
+        },
+        {
+          "get_returns_all_missing": true,
+          "live_count": 2000,
+          "missing_count": 6,
+          "missing_ids": [
+            "812",
+            "1488",
+            "1783",
+            "2303",
+            "2919",
+            "3291"
+          ],
+          "n_results": 1000,
+          "queried_live_rows": 2000,
+          "reproduced": true,
+          "seed": 9
+        }
+      ]
+    },
+    "issue": "chroma-core/chroma#7758",
+    "pinned": {
+      "chromadb": "1.5.9",
+      "python": "3.12"
+    },
+    "reproduced_seeds": 10,
+    "settled_graph_check": {
+      "recipe": "same workload with hnsw:sync_threshold=100 so files are settled; query misses checked against read-only graph classifier",
+      "reproduced_seeds": 3,
+      "seeds": [
+        {
+          "graph_live_rows": 2000,
+          "graph_never_rows": 0,
+          "graph_partial_rows": 13,
+          "missing_count": 0,
+          "missing_explained_by_graph": 0,
+          "missing_ids": [],
+          "reproduced": false,
+          "seed": 0,
+          "settled": true
+        },
+        {
+          "graph_live_rows": 2000,
+          "graph_never_rows": 1,
+          "graph_partial_rows": 18,
+          "missing_count": 1,
+          "missing_explained_by_graph": 1,
+          "missing_ids": [
+            "1520"
+          ],
+          "reproduced": true,
+          "seed": 1,
+          "settled": true
+        },
+        {
+          "graph_live_rows": 2000,
+          "graph_never_rows": 1,
+          "graph_partial_rows": 13,
+          "missing_count": 1,
+          "missing_explained_by_graph": 1,
+          "missing_ids": [
+            "2231"
+          ],
+          "reproduced": true,
+          "seed": 2,
+          "settled": true
+        },
+        {
+          "graph_live_rows": 2000,
+          "graph_never_rows": 2,
+          "graph_partial_rows": 16,
+          "missing_count": 2,
+          "missing_explained_by_graph": 2,
+          "missing_ids": [
+            "2824",
+            "3683"
+          ],
+          "reproduced": true,
+          "seed": 3,
+          "settled": true
+        },
+        {
+          "graph_live_rows": 2000,
+          "graph_never_rows": 0,
+          "graph_partial_rows": 13,
+          "missing_count": 0,
+          "missing_explained_by_graph": 0,
+          "missing_ids": [],
+          "reproduced": false,
+          "seed": 4,
+          "settled": true
+        }
+      ]
+    }
+  },
+  "chroma_reproduced_seeds": 10,
+  "criterion": "S1",
+  "environment": {
+    "cpu_only": true,
+    "pid": 3738270,
+    "synthetic_vectors_only": true,
+    "versions": {
+      "chromadb": "1.5.9",
+      "faiss_cpu": "1.16.1",
+      "hnswlib": "0.8.0",
+      "numpy": "2.5.5",
+      "pgvector_extension": "0.8.7",
+      "pgvector_image": "pgvector/pgvector:0.8.7-pg18-trixie",
+      "pgvector_image_digest": "sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa",
+      "postgres": "18.7",
+      "psycopg": "3.3.11",
+      "python": "3.12.13"
+    }
+  },
+  "notes": {
+    "chroma_default": "default settings reproduce the API symptom; a settled sync_threshold=100 variant is also checked by the graph reader",
+    "pgvector_small_and_large": "both exact issue recipes run for 5 seeds; large-case reproduced_seeds is the gate count"
+  },
+  "pgvector": {
+    "issue": "pgvector/pgvector#1094",
+    "large_case": {
+      "recipe": "5000 identical [1,2,3] vectors, default m=16, ef_search=1000, LIMIT 5000; row insertion order shuffled per seed",
+      "reproduced_seeds": 5,
+      "seeds": [
+        {
+          "graph_full_rows": 1481,
+          "graph_never_rows": 3499,
+          "graph_partial_rows": 20,
+          "missing_rows": 3519,
+          "never_reachable_returned": 0,
+          "reproduced": true,
+          "returned_rows": 1481,
+          "seed": 0,
+          "total_rows": 5000
+        },
+        {
+          "graph_full_rows": 1619,
+          "graph_never_rows": 3361,
+          "graph_partial_rows": 20,
+          "missing_rows": 3381,
+          "never_reachable_returned": 0,
+          "reproduced": true,
+          "returned_rows": 1619,
+          "seed": 1,
+          "total_rows": 5000
+        },
+        {
+          "graph_full_rows": 1598,
+          "graph_never_rows": 3372,
+          "graph_partial_rows": 30,
+          "missing_rows": 3402,
+          "never_reachable_returned": 0,
+          "reproduced": true,
+          "returned_rows": 1598,
+          "seed": 2,
+          "total_rows": 5000
+        },
+        {
+          "graph_full_rows": 1561,
+          "graph_never_rows": 3419,
+          "graph_partial_rows": 20,
+          "missing_rows": 3439,
+          "never_reachable_returned": 0,
+          "reproduced": true,
+          "returned_rows": 1561,
+          "seed": 3,
+          "total_rows": 5000
+        },
+        {
+          "graph_full_rows": 1315,
+          "graph_never_rows": 3685,
+          "graph_partial_rows": 0,
+          "missing_rows": 3685,
+          "never_reachable_returned": 0,
+          "reproduced": true,
+          "returned_rows": 1315,
+          "seed": 4,
+          "total_rows": 5000
+        }
+      ]
+    },
+    "pinned": {
+      "digest": "sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa",
+      "extension_version": "0.8.7",
+      "image": "pgvector/pgvector:0.8.7-pg18-trixie",
+      "postgres_version": [
+        "PostgreSQL",
+        "18.7"
+      ]
+    },
+    "reproduced_seeds": 5,
+    "small_case": {
+      "recipe": "100 identical [1,2,3] vectors, m=4, ef_construction=32, ef_search=1000, LIMIT 100; row insertion order shuffled per seed",
+      "reproduced_seeds": 5,
+      "seeds": [
+        {
+          "graph_full_rows": 90,
+          "graph_never_rows": 6,
+          "graph_partial_rows": 4,
+          "missing_rows": 10,
+          "reproduced": true,
+          "returned_rows": 90,
+          "seed": 0,
+          "total_rows": 100
+        },
+        {
+          "graph_full_rows": 90,
+          "graph_never_rows": 10,
+          "graph_partial_rows": 0,
+          "missing_rows": 10,
+          "reproduced": true,
+          "returned_rows": 90,
+          "seed": 1,
+          "total_rows": 100
+        },
+        {
+          "graph_full_rows": 91,
+          "graph_never_rows": 7,
+          "graph_partial_rows": 2,
+          "missing_rows": 9,
+          "reproduced": true,
+          "returned_rows": 91,
+          "seed": 2,
+          "total_rows": 100
+        },
+        {
+          "graph_full_rows": 91,
+          "graph_never_rows": 6,
+          "graph_partial_rows": 3,
+          "missing_rows": 9,
+          "reproduced": true,
+          "returned_rows": 91,
+          "seed": 3,
+          "total_rows": 100
+        },
+        {
+          "graph_full_rows": 91,
+          "graph_never_rows": 7,
+          "graph_partial_rows": 2,
+          "missing_rows": 9,
+          "reproduced": true,
+          "returned_rows": 91,
+          "seed": 4,
+          "total_rows": 100
+        }
+      ]
+    }
+  },
+  "pgvector_reproduced_seeds": 5
+}
